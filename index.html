@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>UAE Smart Currency Converter</title>
+  <style>
+    body {
+        background-image: url("img1.jpg");
+        background-size: cover;
+        background-position: center;
+         margin: 0;
+         height: 100vh;
+      font-family: Arial;
+      
+      padding: 30px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      border-radius: 8px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    h2 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>UAE Currency Converter</h2>
+
+  <!-- AED Input -->
+  <input type="number" id="aed" placeholder="Enter Amount in AED">
+
+  <!-- Payment Type -->
+  <select id="type">
+    <option value="salary">Salary</option>
+    <option value="freelance">Freelance Payment</option>
+    <option value="invoice">Invoice Payment</option>
+  </select>
+
+  <!-- Company Rate -->
+  <input type="number" id="rate" value="22.7" placeholder="Company Exchange Rate">
+
+  <button onclick="convert()">Convert</button>
+
+  <h3 id="result"></h3>
+</div>
+
+<script>
+function convert() {
+  let aed = document.getElementById("aed").value;
+  let rate = document.getElementById("rate").value;
+  let type = document.getElementById("type").value;
+
+  if (aed === "" || rate === "") {
+    alert("Please enter all values");
+    return;
+  }
+
+  let inr = aed * rate;
+  let deduction = 0;
+
+  // Business Logic
+  if (type === "freelance") {
+    deduction = inr * 0.02; // 2% service charge
+  } 
+  else if (type === "invoice") {
+    deduction = inr * 0.01; // 1% processing fee
+  }
+
+  let finalAmount = inr - deduction;
+
+  document.getElementById("result").innerHTML =
+    `Converted Amount: ₹${finalAmount.toFixed(2)} INR<br>
+     Deduction: ₹${deduction.toFixed(2)} INR`;
+}
+</script>
+
+</body>
+</html>
